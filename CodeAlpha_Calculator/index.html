@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Plus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">ALL-IN-ONE TOOLKIT</p>
+        <h1>Calculator <span>Plus</span></h1>
+      </div>
+      <div class="header-mark" aria-hidden="true">＋</div>
+    </header>
+
+    <nav class="tabs" aria-label="Calculator tools">
+      <button class="tab active" data-tab="basic">Calculator</button>
+      <button class="tab" data-tab="history">History</button>
+      <button class="tab" data-tab="age">Age</button>
+      <button class="tab" data-tab="currency">Currency</button>
+    </nav>
+
+    <section class="panel active" id="basic-panel">
+      <div class="calculator">
+        <label class="sr-only" for="display">Calculator display</label>
+        <input id="display" type="text" placeholder="0" readonly>
+        <div id="preview" aria-live="polite"></div>
+        <div class="buttons">
+          <button class="utility" data-action="clear">AC</button>
+          <button class="blue" data-action="delete">DEL</button>
+          <button class="blue" data-value="%">%</button>
+          <button class="blue" data-value="/">÷</button>
+
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button class="blue" data-value="*">×</button>
+
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button class="blue" data-value="-">−</button>
+
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button class="blue" data-value="+">+</button>
+
+          <button data-value="00">00</button>
+          <button data-value="0">0</button>
+          <button data-value=".">.</button>
+          <button class="equal" data-action="calculate">=</button>
+        </div>
+        <p class="hint">Keyboard: 0–9, + − * / %, Enter, Backspace, Esc</p>
+      </div>
+    </section>
+
+    <section class="panel" id="history-panel">
+      <div class="tool-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR RECENT WORK</p>
+            <h2>Calculation history</h2>
+          </div>
+          <button id="clear-history" class="small-button danger-outline">Clear history</button>
+        </div>
+        <p class="muted">Completed calculations are saved on this device.</p>
+        <div id="history-list" class="history-list">
+          <p class="empty-state">No calculations yet. Complete a calculation to see it here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="age-panel">
+      <div class="tool-card">
+        <p class="eyebrow">DATE OF BIRTH TOOL</p>
+        <h2>Age calculator</h2>
+        <p class="muted">Choose your date of birth to calculate your age as of today.</p>
+        <form id="age-form" class="form-stack">
+          <label for="birth-date">Date of birth</label>
+          <input id="birth-date" type="date" required>
+          <button class="primary-button" type="submit">Calculate age</button>
+        </form>
+        <div id="age-result" class="result-card" aria-live="polite">Your age will appear here.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="currency-panel">
+      <div class="tool-card">
+        <p class="eyebrow">EXCHANGE RATE CONVERTER</p>
+        <h2>Currency calculator</h2>
+        <p class="muted">Convert using the latest rates retrieved from a free exchange-rate service. Internet connection required.</p>
+        <form id="currency-form" class="form-stack">
+          <label for="currency-amount">Amount</label>
+          <input id="currency-amount" type="number" min="0" step="any" value="1" required>
+          <div class="currency-row">
+            <div>
+              <label for="from-currency">From</label>
+              <select id="from-currency">
+                <option value="INR" selected>INR — Indian Rupee</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="AED">AED — UAE Dirham</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="AUD">AUD — Australian Dollar</option>
+                <option value="SGD">SGD — Singapore Dollar</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+              </select>
+            </div>
+            <button type="button" id="swap-currencies" class="swap-button" aria-label="Swap currencies">⇄</button>
+            <div>
+              <label for="to-currency">To</label>
+              <select id="to-currency">
+                <option value="USD" selected>USD — US Dollar</option>
+                <option value="INR">INR — Indian Rupee</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="AED">AED — UAE Dirham</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="AUD">AUD — Australian Dollar</option>
+                <option value="SGD">SGD — Singapore Dollar</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary-button" type="submit">Convert currency</button>
+        </form>
+        <div id="currency-result" class="result-card" aria-live="polite">Your converted amount will appear here.</div>
+        <p id="rate-note" class="rate-note"></p>
+      </div>
+    </section>
+
+    <footer>Calculator Plus · Your simple everyday toolkit</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
